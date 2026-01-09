@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | TripMate</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #000;
+            background: #f9f9f9;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: rgba(246,246,248,0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            color: #000 !important;
+        }
+
+        .navbar-nav .nav-link {
+            color: #000 !important;
+        }
+
+        .navbar-nav .nav-link.active {
+            font-weight: 600;
+        }
+
+        /* LOGIN CARD */
+        .login-card {
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transition: 0.3s ease;
+            background: #fff;
+        }
+
+        .login-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .form-control {
+            border-radius: 12px;
+        }
+
+        /* BUTTON */
+        .btn-primary {
+            background: linear-gradient(135deg, #0d6efd, #00c9a7);
+            border: none;
+            border-radius: 50px;
+            padding: 10px 28px;
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+
+        /* HERO SLIDER */
+        .hero-slider {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            background: linear-gradient(rgba(255,255,255,0.4), rgba(255,255,255,0.3));
+        }
+
+        #heroSlider {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .slide {
+            min-width: 100%;
+            height: 300px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 20px;
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.5);
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        .slider-btn-left {
+            left: 10px;
+        }
+
+        .slider-btn-right {
+            right: 10px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #0a58ca;
+            color: #fff;
+            text-align: center;
+            padding: 1rem 0;
+        }
+
+        @media(max-width: 767px){
+            .hero-slider {
+                margin-top: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-light fixed-top shadow">
+    <div class="container">
+        <img src="logo.png" alt="" style="width: 100px;">
+        <a class="navbar-brand fw-bold" href="index.html">TripMate</a>
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="signup.html">Sign Up</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- LOGIN SECTION -->
+<section class="container py-5" style="margin-top: 25vh;">
+    <div class="row justify-content-center align-items-center g-4">
+
+        <!-- LOGIN FORM -->
+        <div class="col-md-5">
+            <div class="login-card">
+                <h2 class="text-center mb-4 fw-bold">Login to TripMate</h2>
+                <form id="loginForm">
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email address</label>
+                        <input type="email" class="form-control" id="email" placeholder="you@example.com" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" class="form-control" id="password" placeholder="Enter password" required>
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="rememberMe">
+                        <label class="form-check-label" for="rememberMe">Remember me</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Login</button>
+                </form>
+                <p class="mt-3 text-center">
+                    Don't have an account? <a href="signup.html" class="fw-bold">Sign Up</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- HERO SLIDER -->
+        <div class="col-md-7 mt-4 mt-md-0">
+            <div class="hero-slider">
+                <div id="heroSlider">
+                    <div class="slide" style="background-image: url(manila.jpg);"></div>
+                    <div class="slide" style="background-image: url(oldresto.jpg);"></div>
+                    <div class="slide" style="background-image: url(mayon.jpg);"></div>
+                    <div class="slide" style="background-image: url(siargao.jpg);"></div>
+                </div>
+                <button class="slider-btn slider-btn-left" id="prevSlide"><i class="bi bi-chevron-left"></i></button>
+                <button class="slider-btn slider-btn-right" id="nextSlide"><i class="bi bi-chevron-right"></i></button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p class="mb-0">© 2026 TripMate Travel & Tourism</p>
+</footer>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Hero slider functionality
+    const heroSlider = document.getElementById('heroSlider');
+    const slides = document.querySelectorAll('.slide');
+    let currentIndex = 0;
+
+    function showSlide(index) {
+        if(index < 0) index = slides.length - 1;
+        if(index >= slides.length) index = 0;
+        currentIndex = index;
+        heroSlider.style.transform = `translateX(-${currentIndex * 100}%)`;
+    }
+
+    document.getElementById('prevSlide').addEventListener('click', () => {
+        showSlide(currentIndex - 1);
+    });
+
+    document.getElementById('nextSlide').addEventListener('click', () => {
+        showSlide(currentIndex + 1);
+    });
+
+    // Auto-slide every 4 seconds
+    setInterval(() => {
+        showSlide(currentIndex + 1);
+    }, 4000);
+
+    // Simple login form alert
+    document.getElementById('loginForm').addEventListener('submit', function(e){
+        e.preventDefault();
+        alert("Login functionality not implemented yet.");
+    });
+</script>
+
+</body>
+</html>
